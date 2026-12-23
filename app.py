@@ -6,7 +6,6 @@ app = Flask(__name__)
 @app.get("/")
 def index():
     return "Hello, CI/CD!"
-    
 
 
 if __name__ == "__main__":
