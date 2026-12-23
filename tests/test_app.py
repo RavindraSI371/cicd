@@ -7,7 +7,27 @@ def test_index_returns_200():
     assert response.status_code == 200
 
 
-def test_index_says_hello():
+def test_index_contains_form():
     client = flask_app.test_client()
     response = client.get("/")
-    assert b"Hello, CI/CD!" in response.data
+    assert b"greet-form" in response.data
+
+
+def test_health_check():
+    client = flask_app.test_client()
+    response = client.get("/health")
+    assert response.status_code == 200
+    assert response.get_json() == {"status": "ok"}
+
+
+def test_greet_with_name():
+    client = flask_app.test_client()
+    response = client.post("/api/greet", json={"name": "Ravi"})
+    assert response.status_code == 200
+    assert response.get_json() == {"message": "Hello, Ravi!"}
+
+
+def test_greet_without_name():
+    client = flask_app.test_client()
+    response = client.post("/api/greet", json={})
+    assert response.status_code == 400

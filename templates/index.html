@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="color-scheme" content="light" />
+  <title>CI/CD Demo App</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <main>
+    <h1>CI/CD Demo App</h1>
+    <p>Minimal Flask app used to learn GitHub Actions CI/CD.</p>
+
+    <form id="greet-form">
+      <label for="name">Your name</label>
+      <input type="text" id="name" name="name" placeholder="Ravi" required />
+      <button type="submit">Greet me</button>
+    </form>
+
+    <p id="result"></p>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
